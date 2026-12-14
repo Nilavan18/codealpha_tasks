@@ -4,6 +4,12 @@
 
 ---
 
+## Live Demo
+
+- **Deployed Application**: [https://calcora-ecru.vercel.app/](https://calcora-ecru.vercel.app/)
+
+---
+
 ## Project Overview
 
 **CALCORA** is a responsive, accessible web calculation workspace built with vanilla HTML5, CSS3, and JavaScript. Designed with a clean productivity-tool aesthetic, it combines a 4×5 color-coded calculator keypad, a custom safe arithmetic expression parser (written without `eval()` or `Function()`), persistent calculation history, and dark/light theme customization.
