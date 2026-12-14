@@ -1,54 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23182635'/%3E%3Crect x='12' y='10' width='40' height='14' rx='4' fill='%23eaf0f2'/%3E%3Crect x='12' y='30' width='18' height='10' rx='3' fill='%2330465c'/%3E%3Crect x='34' y='30' width='18' height='10' rx='3' fill='%23c2761a'/%3E%3Crect x='12' y='44' width='18' height='10' rx='3' fill='%2330465c'/%3E%3Crect x='34' y='44' width='18' height='10' rx='3' fill='%231e8c68'/%3E%3C/svg%3E">
+    <title>CALCORA — Smart Calculation Workspace</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131d2b'/%3E%3Crect x='12' y='11' width='40' height='13' rx='4' fill='%23eaf0f2'/%3E%3Crect x='12' y='30' width='18' height='10' rx='3' fill='%232c4159'/%3E%3Crect x='34' y='30' width='18' height='10' rx='3' fill='%23d47b19'/%3E%3Crect x='12' y='44' width='18' height='10' rx='3' fill='%232c4159'/%3E%3Crect x='34' y='44' width='18' height='10' rx='3' fill='%231b8d68'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="calculator" aria-label="Calculator">
-        <h1 class="calculator-title">Calculator</h1>
+    <div class="workspace-shell">
+        <header class="workspace-header">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor" fill-opacity="0.14"/>
+                        <rect x="7" y="7" width="18" height="5" rx="2" fill="currentColor"/>
+                        <circle cx="9.5" cy="17.5" r="2" fill="currentColor"/>
+                        <circle cx="16" cy="17.5" r="2" fill="currentColor"/>
+                        <circle cx="22.5" cy="17.5" r="2" fill="#e08924"/>
+                        <circle cx="9.5" cy="23.5" r="2" fill="currentColor"/>
+                        <circle cx="16" cy="23.5" r="2" fill="currentColor"/>
+                        <rect x="20.5" y="21.5" width="4" height="4" rx="1.2" fill="#1e9c72"/>
+                    </svg>
+                </span>
+                <div class="brand-text">
+                    <h1 class="brand-name">CALCORA</h1>
+                    <p class="brand-tagline">Think. Calculate. Simplify.</p>
+                </div>
+            </div>
 
-        <div class="display-wrapper">
-            <input
-                type="text"
-                id="display"
-                aria-label="Calculator display"
-                aria-live="polite"
-                placeholder="0"
-                readonly
+            <button
+                type="button"
+                id="theme-toggle"
+                class="theme-toggle"
+                aria-label="Switch to light theme"
+                aria-pressed="false"
             >
-        </div>
+                <span class="theme-icon" aria-hidden="true"></span>
+                <span class="theme-label">Light Mode</span>
+            </button>
+        </header>
 
-        <div class="buttons" role="group" aria-label="Calculator keypad">
-            <button type="button" class="clear" data-action="clear" aria-label="All Clear">AC</button>
-            <button type="button" class="operator" data-value="%" aria-label="Modulo">%</button>
-            <button type="button" class="operator" data-value="/" aria-label="Divide">/</button>
-            <button type="button" class="operator" data-value="*" aria-label="Multiply">*</button>
+        <main class="workspace-grid">
+            <section class="calculator-panel" aria-label="Calculator">
+                <div class="panel-header">
+                    <h2 class="panel-title">Calculator</h2>
+                    <span id="status-badge" class="status-badge" aria-live="polite"></span>
+                </div>
 
-            <button type="button" data-value="7" aria-label="7">7</button>
-            <button type="button" data-value="8" aria-label="8">8</button>
-            <button type="button" data-value="9" aria-label="9">9</button>
-            <button type="button" class="operator" data-value="-" aria-label="Subtract">-</button>
+                <div class="display-card">
+                    <div id="expression-preview" class="expression-preview" aria-live="polite"></div>
+                    <input
+                        type="text"
+                        id="display"
+                        aria-label="Calculator display"
+                        aria-live="polite"
+                        placeholder="0"
+                        readonly
+                    >
+                </div>
 
-            <button type="button" data-value="4" aria-label="4">4</button>
-            <button type="button" data-value="5" aria-label="5">5</button>
-            <button type="button" data-value="6" aria-label="6">6</button>
-            <button type="button" class="operator" data-value="+" aria-label="Add">+</button>
+                <div class="buttons" role="group" aria-label="Calculator keypad">
+                    <button type="button" class="clear" data-action="clear" aria-label="All Clear">AC</button>
+                    <button type="button" class="operator" data-value="%" aria-label="Modulo">%</button>
+                    <button type="button" class="operator" data-value="/" aria-label="Divide">&divide;</button>
+                    <button type="button" class="operator" data-value="*" aria-label="Multiply">&times;</button>
 
-            <button type="button" data-value="1" aria-label="1">1</button>
-            <button type="button" data-value="2" aria-label="2">2</button>
-            <button type="button" data-value="3" aria-label="3">3</button>
-            <button type="button" class="equal" data-action="calculate" aria-label="Equals">=</button>
+                    <button type="button" data-value="7" aria-label="7">7</button>
+                    <button type="button" data-value="8" aria-label="8">8</button>
+                    <button type="button" data-value="9" aria-label="9">9</button>
+                    <button type="button" class="operator" data-value="-" aria-label="Subtract">-</button>
 
-            <button type="button" data-value="0" aria-label="0">0</button>
-            <button type="button" data-value="00" aria-label="Double zero">00</button>
-            <button type="button" data-value="." aria-label="Decimal point">.</button>
-            <button type="button" class="delete" data-action="delete" aria-label="Delete last character">DEL</button>
-        </div>
-    </main>
+                    <button type="button" data-value="4" aria-label="4">4</button>
+                    <button type="button" data-value="5" aria-label="5">5</button>
+                    <button type="button" data-value="6" aria-label="6">6</button>
+                    <button type="button" class="operator" data-value="+" aria-label="Add">+</button>
+
+                    <button type="button" data-value="1" aria-label="1">1</button>
+                    <button type="button" data-value="2" aria-label="2">2</button>
+                    <button type="button" data-value="3" aria-label="3">3</button>
+                    <button type="button" class="equal" data-action="calculate" aria-label="Equals">=</button>
+
+                    <button type="button" data-value="0" aria-label="0">0</button>
+                    <button type="button" data-value="00" aria-label="Double zero">00</button>
+                    <button type="button" data-value="." aria-label="Decimal point">.</button>
+                    <button type="button" class="delete" data-action="delete" aria-label="Delete last character">DEL</button>
+                </div>
+            </section>
+
+            <aside class="history-panel" aria-label="Calculation History">
+                <div class="history-header">
+                    <div>
+                        <h2 class="panel-title">History</h2>
+                        <p class="history-subtitle">Click an entry to reuse its result</p>
+                    </div>
+                    <button
+                        type="button"
+                        id="clear-history-btn"
+                        class="clear-history-btn"
+                        aria-label="Clear calculation history"
+                        disabled
+                    >
+                        Clear
+                    </button>
+                </div>
+
+                <div id="history-empty" class="history-empty">
+                    <svg class="history-empty-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+                        <path d="M12 7.5V12L15 13.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p class="history-empty-title">No calculations yet</p>
+                    <p class="history-empty-hint">Completed equations appear here automatically.</p>
+                </div>
+
+                <ul id="history-list" class="history-list" aria-label="Saved calculations"></ul>
+            </aside>
+        </main>
+    </div>
 
     <script src="script.js"></script>
 </body>
