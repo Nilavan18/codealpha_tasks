@@ -137,6 +137,6 @@ AC    %     /     *
 
 ## Author
 
-- **Name**: `[Your Name]`
-- **Course / Program**: `[Your Program / Internship Track]`
-- **GitHub / Portfolio**: `[Your Profile URL]`
+- **Name**: Nilavan
+- **Course / Program**:FRONTEND DEVELOPMENT
+- **GitHub / Portfolio**: https://spider-nine-ecru.vercel.app/
