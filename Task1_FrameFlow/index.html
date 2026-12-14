@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="FrameFlow — A curated digital photography museum organized into five exhibition chapters spanning sport, nature, architecture, human stories, and travel.">
+
+    <title>FrameFlow | Digital Photography Museum</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314251D'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23C5A46D' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='32' fill='%23F4F0E6'%3EF%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <div class="navbar-inner">
+
+            <a href="#home" class="logo">
+                Frame<span>Flow.</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="#home">Exhibition</a>
+                <a href="#gallery">Collection</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <button type="button" id="themeToggle" class="theme-toggle"
+                aria-label="Switch to warm ivory gallery mode"
+                aria-pressed="false"
+                title="Switch gallery lighting">
+                ☀
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO EXHIBITION SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="exhibition-label">
+                        <span class="exhibition-tag">Exhibition No. 01</span>
+                        <span class="exhibition-divider" aria-hidden="true"></span>
+                        <span class="exhibition-meta">Permanent Digital Archive</span>
+                    </div>
+
+                    <h1>
+                        Every Frame<br>
+                        Tells a <em>Story.</em>
+                    </h1>
+
+                    <p class="hero-description">
+                        FrameFlow is a curated digital photography museum dedicated to visual
+                        storytelling—uniting competitive sport, alpine horizons, architectural geometry,
+                        intimate human portraits, and distant journeys across five exhibition chapters.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#gallery" class="explore-btn">
+                            Enter the Collection <span aria-hidden="true">↓</span>
+                        </a>
+                        <span class="hero-edition">14 Curated Plates · 5 Chapters</span>
+                    </div>
+
+                </div>
+
+                <figure class="hero-featured">
+
+                    <button type="button" id="heroFeaturedBtn" class="hero-plate-btn"
+                        aria-label="Inspect featured photograph Mountain Escape in lightbox">
+                        <div class="hero-plate-frame">
+                            <img
+                                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"
+                                alt="Mountain Escape — Featured alpine ridge photograph from the Swiss Alps"
+                                class="hero-plate-image"
+                            >
+                        </div>
+                    </button>
+
+                    <figcaption class="hero-plate-caption">
+                        <div class="plate-caption-left">
+                            <span class="plate-number">Featured Plate · Chapter 02</span>
+                            <strong>Mountain Escape</strong>
+                        </div>
+                        <span class="plate-location">Swiss Alps · Natural Wonders</span>
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- GALLERY COLLECTION SECTION -->
+
+        <section class="gallery-section" id="gallery">
+
+            <div class="section-heading">
+
+                <div class="section-title-group">
+
+                    <p class="eyebrow">
+                        CURATED COLLECTION
+                    </p>
+
+                    <h2>Exhibition Index</h2>
+
+                    <p class="section-description">
+                        Explore fourteen photographic plates across five curatorial chapters, filter by medium or subject, and save works to your personal viewing list.
+                    </p>
+
+                </div>
+
+                <div class="search-wrapper">
+
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search title, chapter, or location..."
+                        aria-label="Search images by title, category, chapter, or location"
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        id="clearSearch"
+                        class="clear-search"
+                        aria-label="Clear search"
+                        hidden
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXHIBITION CHAPTERS -->
+
+            <div class="chapters-bar" role="group" aria-label="Filter exhibition by curatorial chapter">
+
+                <button type="button" class="chapter-btn" data-chapter="chapter-01" aria-pressed="false">
+                    <span class="chapter-num">Chapter 01</span>
+                    <span class="chapter-name">The Game</span>
+                </button>
+
+                <button type="button" class="chapter-btn" data-chapter="chapter-02" aria-pressed="false">
+                    <span class="chapter-num">Chapter 02</span>
+                    <span class="chapter-name">Natural Wonders</span>
+                </button>
+
+                <button type="button" class="chapter-btn" data-chapter="chapter-03" aria-pressed="false">
+                    <span class="chapter-num">Chapter 03</span>
+                    <span class="chapter-name">Urban Geometry</span>
+                </button>
+
+                <button type="button" class="chapter-btn" data-chapter="chapter-04" aria-pressed="false">
+                    <span class="chapter-num">Chapter 04</span>
+                    <span class="chapter-name">Human Stories</span>
+                </button>
+
+                <button type="button" class="chapter-btn" data-chapter="chapter-05" aria-pressed="false">
+                    <span class="chapter-num">Chapter 05</span>
+                    <span class="chapter-name">Beyond Horizons</span>
+                </button>
+
+            </div>
+
+
+            <!-- CATEGORY FILTERS -->
+
+            <div class="filters" role="group" aria-label="Filter exhibition plates by category">
+
+                <button type="button" class="filter-btn active"
+                    data-category="all"
+                    aria-pressed="true">
+                    All Plates
+                </button>
+
+                <button type="button" class="filter-btn"
+                    data-category="cricket"
+                    aria-pressed="false">
+                    Cricket
+                </button>
+
+                <button type="button" class="filter-btn"
+                    data-category="nature"
+                    aria-pressed="false">
+                    Nature
+                </button>
+
+                <button type="button" class="filter-btn"
+                    data-category="gaming"
+                    aria-pressed="false">
+                    Gaming
+                </button>
+
+                <button type="button" class="filter-btn"
+                    data-category="architecture"
+                    aria-pressed="false">
+                    Architecture
+                </button>
+
+                <button type="button" class="filter-btn"
+                    data-category="people"
+                    aria-pressed="false">
+                    People
+                </button>
+
+                <button type="button" class="filter-btn"
+                    data-category="travel"
+                    aria-pressed="false">
+                    Travel
+                </button>
+
+                <button type="button" class="filter-btn filter-btn--favorites"
+                    data-category="favorites"
+                    aria-pressed="false">
+                    <span class="fav-heart" aria-hidden="true">♥</span> Favorites <span class="fav-count" id="favCount" hidden>0</span>
+                </button>
+
+            </div>
+
+
+            <!-- IMAGE COUNT & RESET -->
+
+            <div class="gallery-info">
+
+                <p id="imageCount" aria-live="polite">
+                    Loading exhibition...
+                </p>
+
+                <button
+                    type="button"
+                    id="resetFiltersBtn"
+                    class="reset-filters-btn"
+                    hidden
+                >
+                    Reset view
+                </button>
+
+            </div>
+
+
+            <!-- EDITORIAL MASONRY IMAGE GRID -->
+
+            <div class="gallery-grid" id="galleryGrid" aria-busy="true">
+
+                <!-- Plates generated using JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT & CREDITS SECTION -->
+
+        <section class="about-section" id="about">
+
+            <div class="about-inner">
+
+                <div class="about-intro">
+
+                    <p class="eyebrow">CURATORIAL NOTE &amp; CREDITS</p>
+
+                    <h2>About FrameFlow</h2>
+
+                    <p class="about-description">
+                        FrameFlow is an online digital photography museum conceived as a calm,
+                        print-inspired exhibition space. Rather than presenting images as an endless
+                        stream of uniform thumbnails, each photograph is curated as an individual
+                        plate—paired with exhibition numbering, chapter context, and distraction-free
+                        viewing.
+                    </p>
+
+                </div>
+
+                <div class="about-columns">
+
+                    <div class="about-block">
+                        <h3>Exhibition Architecture</h3>
+                        <p>
+                            Built without external frameworks or runtime dependencies using semantic
+                            <strong>HTML5</strong>, responsive <strong>CSS3 Grid</strong> and custom
+                            properties, and modular <strong>Vanilla JavaScript</strong> with
+                            <code>localStorage</code> persistence for favorites and gallery lighting.
+                        </p>
+                    </div>
+
+                    <div class="about-block">
+                        <h3>Image Sources &amp; Attribution</h3>
+                        <ul class="credits-list">
+                            <li>
+                                <strong>Cricket Photography (Wikimedia Commons):</strong>
+                                Virat Kohli &amp; Rohit Sharma by <em>Bahnfrend</em> (CC BY-SA 4.0);
+                                MS Dhoni at Adelaide Oval by <em>Blnguyen</em> (CC BY-SA 3.0).
+                            </li>
+                            <li>
+                                <strong>Nature, Gaming, Architecture, People &amp; Travel:</strong>
+                                Sourced from the <em>Unsplash</em> public photography archive.
+                            </li>
+                            <li>
+                                <strong>Atmosphere Backdrop:</strong>
+                                Misty pine forest photograph by <em>Vadim Sherbakov</em> (CC0, Wikimedia Commons).
+                            </li>
+                            <li>
+                                <strong>Typography:</strong>
+                                <em>Playfair Display</em> and <em>DM Sans</em> via Google Fonts.
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CINEMATIC PHOTOGRAPHY LIGHTBOX -->
+
+    <div class="lightbox" id="lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lightboxTitle"
+        aria-hidden="true">
+
+        <div class="lightbox-backdrop" aria-hidden="true">
+            <div class="lightbox-backdrop-image" id="lightboxBackdropImage"></div>
+            <div class="lightbox-backdrop-overlay"></div>
+        </div>
+
+        <div class="lightbox-topbar" id="lightboxTopbar">
+            <span class="lightbox-counter" id="lightboxCounter" aria-live="polite"></span>
+
+            <button type="button" class="lightbox-close"
+                aria-label="Close lightbox">
+                &times;
+            </button>
+        </div>
+
+        <div class="lightbox-stage" id="lightboxStage">
+
+            <button type="button" class="lightbox-prev"
+                aria-label="Previous photograph">
+                &#8592;
+            </button>
+
+            <div class="lightbox-content">
+
+                <div class="lightbox-media" id="lightboxMedia">
+
+                    <div class="lightbox-loader" id="lightboxLoader" aria-hidden="true"></div>
+
+                    <img
+                        class="lightbox-image"
+                        src=""
+                        alt=""
+                    >
+
+                    <div class="lightbox-fallback" id="lightboxFallback" hidden>
+                        <span class="fallback-icon" aria-hidden="true">◻</span>
+                        <p>Plate unavailable</p>
+                    </div>
+
+                </div>
+
+                <div class="lightbox-details">
+
+                    <div class="lightbox-badges">
+                        <span class="lightbox-chapter" id="lightboxChapter"></span>
+                        <span class="lightbox-category" id="lightboxCategory"></span>
+                    </div>
+
+                    <h3 class="lightbox-title" id="lightboxTitle"></h3>
+
+                    <p class="lightbox-caption" id="lightboxCaption"></p>
+
+                    <div class="lightbox-meta-footer">
+                        <p class="lightbox-location"></p>
+                        <p class="lightbox-credit" id="lightboxCredit"></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button type="button" class="lightbox-next"
+                aria-label="Next photograph">
+                &#8594;
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK TO TOP -->
+
+    <button
+        type="button"
+        id="backToTop"
+        class="back-to-top"
+        aria-label="Back to top"
+        title="Back to top"
+    >
+        ↑
+    </button>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <p class="footer-eyebrow">DIGITAL PHOTOGRAPHY MUSEUM</p>
+
+            <h2>Frame<span>Flow.</span></h2>
+
+            <p class="footer-note">
+                An online curatorial space celebrating stillness, human presence, architecture, and the landscapes between.
+            </p>
+
+            <div class="footer-line"></div>
+
+            <p class="copyright">
+                © 2026 FrameFlow Exhibition. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
